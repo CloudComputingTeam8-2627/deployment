@@ -1,0 +1,45 @@
+﻿kind: Service
+apiVersion: v1
+metadata:
+  name: example
+  namespace: paas-group8-showcase
+  uid: 578ebc50-672a-469d-9b05-e2110205463d
+  resourceVersion: '137442054'
+  creationTimestamp: '2026-10-22T11:42:31Z'
+  managedFields:
+    - manager: Mozilla
+      operation: Update
+      apiVersion: v1
+      time: '2026-10-22T11:42:31Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:spec':
+          'f:internalTrafficPolicy': {}
+          'f:ports':
+            .: {}
+            'k:{"port":80,"protocol":"TCP"}':
+              .: {}
+              'f:port': {}
+              'f:protocol': {}
+              'f:targetPort': {}
+          'f:selector': {}
+          'f:sessionAffinity': {}
+          'f:type': {}
+spec:
+  clusterIP: 172.35.39.75
+  ipFamilies:
+    - IPv4
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 9376
+  internalTrafficPolicy: Cluster
+  clusterIPs:
+    - 172.35.39.75
+  type: ClusterIP
+  ipFamilyPolicy: SingleStack
+  sessionAffinity: None
+  selector:
+    app: MyApp
+status:
+  loadBalancer: {}
