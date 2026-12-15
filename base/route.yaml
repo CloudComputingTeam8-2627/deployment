@@ -1,12 +1,12 @@
 ﻿kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
-  name: route-green-chipmunk
+  name: route-inholland-sat
   namespace: paas-group8-showcase
-  uid: 38eed914-e68f-41ed-95e4-e98e7d2f43cc
-  resourceVersion: '137447591'
+  uid: eea283e3-8b44-48bd-b1ae-2daa5e6f95f3
+  resourceVersion: '360290900'
   generation: 1
-  creationTimestamp: '2026-10-22T11:44:18Z'
+  creationTimestamp: '2026-12-15T16:29:02Z'
   annotations:
     cert-manager.io/issuer-kind: ClusterIssuer
     cert-manager.io/issuer-name: letsencrypt
@@ -17,7 +17,7 @@ metadata:
     - manager: Mozilla
       operation: Update
       apiVersion: route.openshift.io/v1
-      time: '2026-10-22T11:44:18Z'
+      time: '2026-12-15T16:29:02Z'
       fieldsType: FieldsV1
       fieldsV1:
         'f:spec':
@@ -32,14 +32,14 @@ metadata:
     - manager: openshift-router
       operation: Update
       apiVersion: route.openshift.io/v1
-      time: '2026-10-22T11:44:18Z'
+      time: '2026-12-15T16:29:02Z'
       fieldsType: FieldsV1
       fieldsV1:
         'f:status':
           'f:ingress': {}
       subresource: status
 spec:
-  host: route-green-chipmunk-paas-group8-showcase.apps.inholland-minor.openshift.eu
+  host: route-inholland-sat-paas-group8-showcase.apps.inholland-minor.openshift.eu
   to:
     kind: Service
     name: example
@@ -49,11 +49,11 @@ spec:
   wildcardPolicy: None
 status:
   ingress:
-    - host: route-green-chipmunk-paas-group8-showcase.apps.inholland-minor.openshift.eu
+    - host: route-inholland-sat-paas-group8-showcase.apps.inholland-minor.openshift.eu
       routerName: default
       conditions:
         - type: Admitted
           status: 'True'
-          lastTransitionTime: '2026-10-22T11:44:18Z'
+          lastTransitionTime: '2026-12-15T16:29:02Z'
       wildcardPolicy: None
       routerCanonicalHostname: router-default.apps.inholland-minor.openshift.eu

@@ -3,14 +3,14 @@ apiVersion: v1
 metadata:
   name: example
   namespace: paas-group8-showcase
-  uid: 578ebc50-672a-469d-9b05-e2110205463d
-  resourceVersion: '137442054'
-  creationTimestamp: '2026-10-22T11:42:31Z'
+  uid: 65e22228-3f3d-4bb5-9db8-dcb72b26be57
+  resourceVersion: '360287740'
+  creationTimestamp: '2026-12-15T16:27:11Z'
   managedFields:
     - manager: Mozilla
       operation: Update
       apiVersion: v1
-      time: '2026-10-22T11:42:31Z'
+      time: '2026-12-15T16:27:11Z'
       fieldsType: FieldsV1
       fieldsV1:
         'f:spec':
@@ -26,7 +26,7 @@ metadata:
           'f:sessionAffinity': {}
           'f:type': {}
 spec:
-  clusterIP: 172.35.39.75
+  clusterIP: 172.35.236.30
   ipFamilies:
     - IPv4
   ports:
@@ -35,11 +35,11 @@ spec:
       targetPort: 9376
   internalTrafficPolicy: Cluster
   clusterIPs:
-    - 172.35.39.75
+    - 172.35.236.30
   type: ClusterIP
   ipFamilyPolicy: SingleStack
   sessionAffinity: None
   selector:
-    app: MyApp
+    app: InhollandSat
 status:
   loadBalancer: {}

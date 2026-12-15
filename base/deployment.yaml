@@ -1,39 +1,45 @@
-﻿kind: Deployment
-apiVersion: apps/v1
+﻿kind: DeploymentConfig
+apiVersion: apps.openshift.io/v1
 metadata:
-  name: group8-deployment
+  name: inholland-sat-1
   namespace: paas-group8-showcase
-  uid: 00d60bc0-5744-4fc4-92e5-7b0e2149e95d
-  resourceVersion: '137446751'
+  uid: a6c9c2b2-2ecd-4424-9924-76e2612615c6
+  resourceVersion: '360282155'
   generation: 1
-  creationTimestamp: '2026-10-22T11:43:39Z'
-  annotations:
-    deployment.kubernetes.io/revision: '1'
+  creationTimestamp: '2026-12-15T16:24:04Z'
   managedFields:
     - manager: Mozilla
       operation: Update
-      apiVersion: apps/v1
-      time: '2026-10-22T11:43:39Z'
+      apiVersion: apps.openshift.io/v1
+      time: '2026-12-15T16:24:04Z'
       fieldsType: FieldsV1
       fieldsV1:
         'f:spec':
-          'f:progressDeadlineSeconds': {}
           'f:replicas': {}
-          'f:revisionHistoryLimit': {}
-          'f:selector': {}
+          'f:selector':
+            .: {}
+            'f:app': {}
           'f:strategy':
-            'f:rollingUpdate':
+            'f:activeDeadlineSeconds': {}
+            'f:rollingParams':
               .: {}
+              'f:intervalSeconds': {}
               'f:maxSurge': {}
               'f:maxUnavailable': {}
+              'f:timeoutSeconds': {}
+              'f:updatePeriodSeconds': {}
             'f:type': {}
           'f:template':
+            .: {}
             'f:metadata':
+              .: {}
               'f:labels':
                 .: {}
                 'f:app': {}
             'f:spec':
+              .: {}
               'f:containers':
+                .: {}
                 'k:{"name":"container"}':
                   .: {}
                   'f:image': {}
@@ -49,25 +55,18 @@ metadata:
                   'f:terminationMessagePath': {}
                   'f:terminationMessagePolicy': {}
               'f:dnsPolicy': {}
-              'f:imagePullSecrets':
-                .: {}
-                'k:{"name":"ghcr-secret"}': {}
               'f:restartPolicy': {}
               'f:schedulerName': {}
               'f:securityContext': {}
               'f:terminationGracePeriodSeconds': {}
-    - manager: kube-controller-manager
+          'f:triggers': {}
+    - manager: openshift-controller-manager
       operation: Update
-      apiVersion: apps/v1
-      time: '2026-10-22T11:43:46Z'
+      apiVersion: apps.openshift.io/v1
+      time: '2026-12-15T16:24:08Z'
       fieldsType: FieldsV1
       fieldsV1:
-        'f:metadata':
-          'f:annotations':
-            .: {}
-            'f:deployment.kubernetes.io/revision': {}
         'f:status':
-          'f:availableReplicas': {}
           'f:conditions':
             .: {}
             'k:{"type":"Available"}':
@@ -75,7 +74,6 @@ metadata:
               'f:lastTransitionTime': {}
               'f:lastUpdateTime': {}
               'f:message': {}
-              'f:reason': {}
               'f:status': {}
               'f:type': {}
             'k:{"type":"Progressing"}':
@@ -83,28 +81,44 @@ metadata:
               'f:lastTransitionTime': {}
               'f:lastUpdateTime': {}
               'f:message': {}
-              'f:reason': {}
               'f:status': {}
               'f:type': {}
+          'f:details':
+            .: {}
+            'f:causes': {}
+            'f:message': {}
+          'f:latestVersion': {}
           'f:observedGeneration': {}
-          'f:readyReplicas': {}
           'f:replicas': {}
-          'f:terminatingReplicas': {}
+          'f:unavailableReplicas': {}
           'f:updatedReplicas': {}
       subresource: status
 spec:
+  strategy:
+    type: Rolling
+    rollingParams:
+      updatePeriodSeconds: 1
+      intervalSeconds: 1
+      timeoutSeconds: 600
+      maxUnavailable: 25%
+      maxSurge: 25%
+    resources: {}
+    activeDeadlineSeconds: 21600
+  triggers:
+    - type: ConfigChange
   replicas: 3
+  revisionHistoryLimit: 10
+  test: false
   selector:
-    matchLabels:
-      app: group8-deployment
+    app: inholland-sat-1
   template:
     metadata:
       labels:
-        app: group8-deployment
+        app: inholland-sat-1
     spec:
       containers:
         - name: container
-          image: 'ghcr.io/cloudcomputingteam8-2627/fotoshow:latest'
+          image: 'ghcr.io/s-kesting/inhollandsat-groundstation:latest'
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -116,33 +130,26 @@ spec:
       terminationGracePeriodSeconds: 30
       dnsPolicy: ClusterFirst
       securityContext: {}
-      imagePullSecrets:
-        - name: ghcr-secret
       schedulerName: default-scheduler
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxUnavailable: 25%
-      maxSurge: 25%
-  revisionHistoryLimit: 10
-  progressDeadlineSeconds: 600
 status:
+  latestVersion: 1
   observedGeneration: 1
   replicas: 3
   updatedReplicas: 3
-  readyReplicas: 3
-  availableReplicas: 3
-  terminatingReplicas: 0
+  availableReplicas: 0
+  unavailableReplicas: 3
+  details:
+    message: config change
+    causes:
+      - type: ConfigChange
   conditions:
     - type: Available
-      status: 'True'
-      lastUpdateTime: '2026-10-22T11:43:46Z'
-      lastTransitionTime: '2026-10-22T11:43:46Z'
-      reason: MinimumReplicasAvailable
-      message: Deployment has minimum availability.
+      status: 'False'
+      lastUpdateTime: '2026-12-15T16:24:05Z'
+      lastTransitionTime: '2026-12-15T16:24:05Z'
+      message: Deployment config does not have minimum availability.
     - type: Progressing
-      status: 'True'
-      lastUpdateTime: '2026-10-22T11:43:46Z'
-      lastTransitionTime: '2026-10-22T11:43:39Z'
-      reason: NewReplicaSetAvailable
-      message: ReplicaSet "group8-deployment-5bfb8c5c9c" has successfully progressed.
+      status: Unknown
+      lastUpdateTime: '2026-12-15T16:24:05Z'
+      lastTransitionTime: '2026-12-15T16:24:05Z'
+      message: replication controller "inholland-sat-1-1" is waiting for pod "inholland-sat-1-1-deploy" to run
