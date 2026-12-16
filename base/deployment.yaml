@@ -42,10 +42,10 @@ spec:
             - name: S3_ACCESS_KEY
               valueFrom:
                 secretKeyRef:
-                  name: seeweedfs-s3
+                  name: seaweedfs-s3
                   key: S3_ACCESS_KEY
             - name: S3_SECRET_KEY
               valueFrom:
                 secretKeyRef:
-                  name: seeweedfs-s3
+                  name: seaweedfs-s3
                   key: S3_SECRET_KEY
