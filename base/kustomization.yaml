@@ -8,3 +8,4 @@ resources:
   - configmap.yaml
   - rabbitmq.yaml
   - seeweedfs.yaml
+  - location-service.yaml
