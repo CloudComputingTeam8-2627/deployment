@@ -1,45 +1,14 @@
-﻿kind: Service
 apiVersion: v1
+kind: Service
 metadata:
-  name: example
-  namespace: paas-group8-showcase
-  uid: 65e22228-3f3d-4bb5-9db8-dcb72b26be57
-  resourceVersion: '360287740'
-  creationTimestamp: '2026-12-15T16:27:11Z'
-  managedFields:
-    - manager: Mozilla
-      operation: Update
-      apiVersion: v1
-      time: '2026-12-15T16:27:11Z'
-      fieldsType: FieldsV1
-      fieldsV1:
-        'f:spec':
-          'f:internalTrafficPolicy': {}
-          'f:ports':
-            .: {}
-            'k:{"port":80,"protocol":"TCP"}':
-              .: {}
-              'f:port': {}
-              'f:protocol': {}
-              'f:targetPort': {}
-          'f:selector': {}
-          'f:sessionAffinity': {}
-          'f:type': {}
+  name: inholland-sat-1
+  labels:
+    app: inholland-sat-1
 spec:
-  clusterIP: 172.35.236.30
-  ipFamilies:
-    - IPv4
-  ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 9376
-  internalTrafficPolicy: Cluster
-  clusterIPs:
-    - 172.35.236.30
-  type: ClusterIP
-  ipFamilyPolicy: SingleStack
-  sessionAffinity: None
   selector:
-    app: InhollandSat
-status:
-  loadBalancer: {}
+    app: inholland-sat-1
+  ports:
+    - name: 8080-tcp
+      port: 8080
+      targetPort: 8080
+      protocol: TCP

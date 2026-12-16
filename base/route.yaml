@@ -1,59 +1,15 @@
-﻿kind: Route
 apiVersion: route.openshift.io/v1
+kind: Route
 metadata:
-  name: route-inholland-sat
-  namespace: paas-group8-showcase
-  uid: eea283e3-8b44-48bd-b1ae-2daa5e6f95f3
-  resourceVersion: '360290900'
-  generation: 1
-  creationTimestamp: '2026-12-15T16:29:02Z'
-  annotations:
-    cert-manager.io/issuer-kind: ClusterIssuer
-    cert-manager.io/issuer-name: letsencrypt
-    cert-manager.io/renew-before: 720h
-    hoolia.eu/patched-by: kyverno/mutate-routes-cert-manager
-    openshift.io/host.generated: 'true'
-  managedFields:
-    - manager: Mozilla
-      operation: Update
-      apiVersion: route.openshift.io/v1
-      time: '2026-12-15T16:29:02Z'
-      fieldsType: FieldsV1
-      fieldsV1:
-        'f:spec':
-          'f:port':
-            .: {}
-            'f:targetPort': {}
-          'f:to':
-            'f:kind': {}
-            'f:name': {}
-            'f:weight': {}
-          'f:wildcardPolicy': {}
-    - manager: openshift-router
-      operation: Update
-      apiVersion: route.openshift.io/v1
-      time: '2026-12-15T16:29:02Z'
-      fieldsType: FieldsV1
-      fieldsV1:
-        'f:status':
-          'f:ingress': {}
-      subresource: status
+  name: inholland-sat-1
+  labels:
+    app: inholland-sat-1
 spec:
-  host: route-inholland-sat-paas-group8-showcase.apps.inholland-minor.openshift.eu
   to:
     kind: Service
-    name: example
-    weight: 100
+    name: inholland-sat-1
   port:
-    targetPort: 9376
-  wildcardPolicy: None
-status:
-  ingress:
-    - host: route-inholland-sat-paas-group8-showcase.apps.inholland-minor.openshift.eu
-      routerName: default
-      conditions:
-        - type: Admitted
-          status: 'True'
-          lastTransitionTime: '2026-12-15T16:29:02Z'
-      wildcardPolicy: None
-      routerCanonicalHostname: router-default.apps.inholland-minor.openshift.eu
+    targetPort: 8080-tcp
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
