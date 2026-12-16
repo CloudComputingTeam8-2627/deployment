@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: inholland-sat-1-config
+data: 
+  PORT: "8080"
+  AZURE_STORAGE_CONTAINER: "images"
+  LOCATION_SERVICE_ROUTE: "https://location-service:8000" 
