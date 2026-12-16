@@ -4,5 +4,6 @@ metadata:
   name: inholland-sat-1-config
 data: 
   PORT: "8080"
-  AZURE_STORAGE_CONTAINER: "images"
-  LOCATION_SERVICE_ROUTE: "https://location-service:8000" 
+  LOCATION_SERVICE_URL: "https://location-service:8000"
+  S3_ENDPOINT: "https://seeweedfs:8333"
+  S3_BUCKET: "images"

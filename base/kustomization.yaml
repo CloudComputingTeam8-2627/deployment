@@ -6,3 +6,5 @@ resources:
   - route.yaml
   - service.yaml
   - configmap.yaml
+  - rabbitmq.yaml
+  - seeweedfs.yaml
