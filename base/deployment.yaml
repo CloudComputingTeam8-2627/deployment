@@ -1,155 +1,29 @@
-﻿kind: DeploymentConfig
-apiVersion: apps.openshift.io/v1
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: inholland-sat-1
-  namespace: paas-group8-showcase
-  uid: a6c9c2b2-2ecd-4424-9924-76e2612615c6
-  resourceVersion: '360282155'
-  generation: 1
-  creationTimestamp: '2026-12-15T16:24:04Z'
-  managedFields:
-    - manager: Mozilla
-      operation: Update
-      apiVersion: apps.openshift.io/v1
-      time: '2026-12-15T16:24:04Z'
-      fieldsType: FieldsV1
-      fieldsV1:
-        'f:spec':
-          'f:replicas': {}
-          'f:selector':
-            .: {}
-            'f:app': {}
-          'f:strategy':
-            'f:activeDeadlineSeconds': {}
-            'f:rollingParams':
-              .: {}
-              'f:intervalSeconds': {}
-              'f:maxSurge': {}
-              'f:maxUnavailable': {}
-              'f:timeoutSeconds': {}
-              'f:updatePeriodSeconds': {}
-            'f:type': {}
-          'f:template':
-            .: {}
-            'f:metadata':
-              .: {}
-              'f:labels':
-                .: {}
-                'f:app': {}
-            'f:spec':
-              .: {}
-              'f:containers':
-                .: {}
-                'k:{"name":"container"}':
-                  .: {}
-                  'f:image': {}
-                  'f:imagePullPolicy': {}
-                  'f:name': {}
-                  'f:ports':
-                    .: {}
-                    'k:{"containerPort":8080,"protocol":"TCP"}':
-                      .: {}
-                      'f:containerPort': {}
-                      'f:protocol': {}
-                  'f:resources': {}
-                  'f:terminationMessagePath': {}
-                  'f:terminationMessagePolicy': {}
-              'f:dnsPolicy': {}
-              'f:restartPolicy': {}
-              'f:schedulerName': {}
-              'f:securityContext': {}
-              'f:terminationGracePeriodSeconds': {}
-          'f:triggers': {}
-    - manager: openshift-controller-manager
-      operation: Update
-      apiVersion: apps.openshift.io/v1
-      time: '2026-12-15T16:24:08Z'
-      fieldsType: FieldsV1
-      fieldsV1:
-        'f:status':
-          'f:conditions':
-            .: {}
-            'k:{"type":"Available"}':
-              .: {}
-              'f:lastTransitionTime': {}
-              'f:lastUpdateTime': {}
-              'f:message': {}
-              'f:status': {}
-              'f:type': {}
-            'k:{"type":"Progressing"}':
-              .: {}
-              'f:lastTransitionTime': {}
-              'f:lastUpdateTime': {}
-              'f:message': {}
-              'f:status': {}
-              'f:type': {}
-          'f:details':
-            .: {}
-            'f:causes': {}
-            'f:message': {}
-          'f:latestVersion': {}
-          'f:observedGeneration': {}
-          'f:replicas': {}
-          'f:unavailableReplicas': {}
-          'f:updatedReplicas': {}
-      subresource: status
-spec:
-  strategy:
-    type: Rolling
-    rollingParams:
-      updatePeriodSeconds: 1
-      intervalSeconds: 1
-      timeoutSeconds: 600
-      maxUnavailable: 25%
-      maxSurge: 25%
-    resources: {}
-    activeDeadlineSeconds: 21600
-  triggers:
-    - type: ConfigChange
-  replicas: 3
-  revisionHistoryLimit: 10
-  test: false
-  selector:
+  labels:
     app: inholland-sat-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inholland-sat-1
   template:
     metadata:
       labels:
         app: inholland-sat-1
     spec:
       containers:
-        - name: container
-          image: 'ghcr.io/s-kesting/inhollandsat-groundstation:latest'
+        - name: groundstation
+          image: ghcr.io/s-kesting/inhollandsat-groundstation:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
               protocol: TCP
-          resources: {}
-          terminationMessagePath: /dev/termination-log
-          terminationMessagePolicy: File
-          imagePullPolicy: Always
-      restartPolicy: Always
-      terminationGracePeriodSeconds: 30
-      dnsPolicy: ClusterFirst
-      securityContext: {}
-      schedulerName: default-scheduler
-status:
-  latestVersion: 1
-  observedGeneration: 1
-  replicas: 3
-  updatedReplicas: 3
-  availableReplicas: 0
-  unavailableReplicas: 3
-  details:
-    message: config change
-    causes:
-      - type: ConfigChange
-  conditions:
-    - type: Available
-      status: 'False'
-      lastUpdateTime: '2026-12-15T16:24:05Z'
-      lastTransitionTime: '2026-12-15T16:24:05Z'
-      message: Deployment config does not have minimum availability.
-    - type: Progressing
-      status: Unknown
-      lastUpdateTime: '2026-12-15T16:24:05Z'
-      lastTransitionTime: '2026-12-15T16:24:05Z'
-      message: replication controller "inholland-sat-1-1" is waiting for pod "inholland-sat-1-1-deploy" to run
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
